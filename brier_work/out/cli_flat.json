@@ -1,0 +1,195 @@
+{
+  "task": "ipcw_brier",
+  "landmark": 12.0,
+  "boundary": "risk_set",
+  "support_scope": "pooled",
+  "time_axis": "common (horizon offset added to landmark)",
+  "horizons": [
+    6.0,
+    12.0,
+    24.0,
+    36.0
+  ],
+  "n_evaluation": 57,
+  "centers": {
+    "C1": {
+      "n_evaluation": 28,
+      "support": 42.0,
+      "censor_curve": [
+        [
+          12.45,
+          0.962962962962963
+        ],
+        [
+          13.32,
+          0.925925925925926
+        ],
+        [
+          16.0,
+          0.8547008547008549
+        ],
+        [
+          20.0,
+          0.7834757834757836
+        ],
+        [
+          21.09,
+          0.7461674128340796
+        ],
+        [
+          33.4,
+          0.6528964862298197
+        ],
+        [
+          42.0,
+          0.0
+        ]
+      ]
+    },
+    "C2": {
+      "n_evaluation": 18,
+      "support": 40.0,
+      "censor_curve": [
+        [
+          14.0,
+          0.8823529411764706
+        ],
+        [
+          18.0,
+          0.7720588235294117
+        ],
+        [
+          22.1,
+          0.7169117647058824
+        ],
+        [
+          23.45,
+          0.661764705882353
+        ],
+        [
+          24.0,
+          0.6066176470588236
+        ],
+        [
+          26.31,
+          0.5459558823529412
+        ],
+        [
+          27.0,
+          0.4852941176470589
+        ],
+        [
+          30.0,
+          0.4246323529411765
+        ],
+        [
+          33.0,
+          0.35386029411764713
+        ],
+        [
+          40.0,
+          0.0
+        ]
+      ]
+    },
+    "C3": {
+      "n_evaluation": 11,
+      "support": 30.0,
+      "censor_curve": [
+        [
+          12.95,
+          0.9090909090909091
+        ],
+        [
+          14.2,
+          0.808080808080808
+        ],
+        [
+          17.62,
+          0.6926406926406926
+        ],
+        [
+          19.4,
+          0.5772005772005772
+        ],
+        [
+          28.28,
+          0.3848003848003848
+        ],
+        [
+          30.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "scores": [
+    {
+      "horizon": 6.0,
+      "target": 18.0,
+      "estimable": true,
+      "brier": 0.13977361929551368,
+      "marker": null,
+      "reason": null,
+      "n": 57,
+      "n_event": 8,
+      "n_survived": 44,
+      "n_censored_unknown": 5
+    },
+    {
+      "horizon": 12.0,
+      "target": 24.0,
+      "estimable": true,
+      "brier": 0.25637196158533176,
+      "marker": null,
+      "reason": null,
+      "n": 57,
+      "n_event": 16,
+      "n_survived": 32,
+      "n_censored_unknown": 9
+    },
+    {
+      "horizon": 24.0,
+      "target": 36.0,
+      "estimable": true,
+      "brier": 0.22862477303427553,
+      "marker": null,
+      "reason": null,
+      "n": 57,
+      "n_event": 29,
+      "n_survived": 10,
+      "n_censored_unknown": 18
+    },
+    {
+      "horizon": 36.0,
+      "target": 48.0,
+      "estimable": false,
+      "brier": null,
+      "marker": "不可估计",
+      "reason": "horizon 36 targets time 48 but pooled follow-up support ends at 42",
+      "n": 57,
+      "n_event": 0,
+      "n_survived": 0,
+      "n_censored_unknown": 0
+    }
+  ],
+  "reconciliation": {
+    "method": "sharded_center_aggregation_vs_central_linked",
+    "max_abs_brier_diff": 0.0,
+    "consistent": true,
+    "per_horizon_sharded_brier": {
+      "6.0": 0.13977361929551368,
+      "12.0": 0.25637196158533176,
+      "24.0": 0.22862477303427553,
+      "36.0": null
+    }
+  },
+  "model": {
+    "path": "/workspace/brier_work/data/published_model.json",
+    "method": "efron",
+    "coefficients": [
+      0.5344055885342556,
+      -0.33407807509339765
+    ]
+  }
+}

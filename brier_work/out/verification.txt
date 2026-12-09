@@ -1,0 +1,41 @@
+[PASS] evaluation cohort size matches brute force -- library=57 ref=57
+[PASS] linked persons counted once -- n=57
+[PASS] independent survival math matches Model.survival -- max_diff=0.00e+00
+[PASS] h=6 Brier matches brute force -- lib=0.1397736193 ref=0.1397736193 counts lib=(8,44,5) ref={'event': 8, 'survived': 44, 'unknown': 5}
+[PASS] h=6 outcome counts match
+[PASS] h=12 Brier matches brute force -- lib=0.2563719616 ref=0.2563719616 counts lib=(16,32,9) ref={'event': 16, 'survived': 32, 'unknown': 9}
+[PASS] h=12 outcome counts match
+[PASS] h=24 Brier matches brute force -- lib=0.2286247730 ref=0.2286247730 counts lib=(29,10,18) ref={'event': 29, 'survived': 10, 'unknown': 18}
+[PASS] h=24 outcome counts match
+[PASS] h=36 marked non-estimable -- horizon 36 targets time 48 but pooled follow-up support ends at 42
+[PASS] h=36 carries the Chinese non-estimable marker
+[PASS] sharded vs central reconciliation exact -- 0.0
+[PASS] all designed transfer persons in evaluation -- ['V008', 'V017', 'V026', 'V035', 'V044', 'V053', 'V062', 'V071']
+[PASS] V017 uses only pre-landmark covariates -- used=(0.422, 0.292) base=[0.422, 0.292]
+[PASS] V017 post-landmark updated covariates were NOT used
+[PASS] V035 uses only pre-landmark covariates -- used=(2.103, 1.407) base=[2.103, 1.407]
+[PASS] V035 post-landmark updated covariates were NOT used
+[PASS] V062 uses only pre-landmark covariates -- used=(0.353, 0.412) base=[0.353, 0.412]
+[PASS] V062 post-landmark updated covariates were NOT used
+[PASS] forced-loss person V007 is in the evaluation cohort
+[PASS] forced-loss person V023 is in the evaluation cohort
+[PASS] h=24 brute-force counts include lost-before-horizon persons -- {'event': 29, 'survived': 10, 'unknown': 18}
+[PASS] center KM curves match hazardterrace.censor_curve -- max_diff=0.00e+00
+[PASS] tiny case matches hand calculation -- got=0.202733241494 hand=0.202733241494
+[PASS] lost-before-horizon classified unknown (not survivor) -- counts E=1 S=2 U=1
+[PASS] IPCW result differs from naive lost=survived score -- ipcw=0.242250 naive=0.188815
+[PASS] CLI directory run exits 0
+[PASS] CLI spec run exits 0
+[PASS] CLI flat-file run exits 0
+[PASS] CLI directory matches in-process report -- maxdiff=0.00e+00
+[PASS] CLI directory reconciliation consistent
+[PASS] CLI spec matches in-process report -- maxdiff=0.00e+00
+[PASS] CLI spec reconciliation consistent
+[PASS] CLI flat matches in-process report -- maxdiff=0.00e+00
+[PASS] CLI flat reconciliation consistent
+[PASS] CLI directory marks h=36 不可估计
+[PASS] compileall hazardterrace exits 0
+[PASS] workflow 'brier ipcw' exits 0
+[PASS] full library workflow suite exits 0 -- 13 lines
+
+0 failure(s): []

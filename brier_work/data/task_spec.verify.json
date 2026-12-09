@@ -1,0 +1,15 @@
+{
+  "description": "Demo task spec for the IPCW Brier validation (synthetic batch)",
+  "landmark": 12.0,
+  "horizons": [
+    6.0,
+    12.0,
+    24.0,
+    36.0
+  ],
+  "boundary": "risk_set",
+  "support_scope": "pooled",
+  "model": "published_model.json",
+  "data": "centers",
+  "out": "/workspace/brier_work/out/cli_spec.json"
+}

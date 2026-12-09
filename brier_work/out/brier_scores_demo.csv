@@ -1,0 +1,5 @@
+horizon,target,estimable,brier,marker,reason,n,n_event,n_survived,n_censored_unknown
+6.0,18.0,True,0.13977361929551368,,,57,8,44,5
+12.0,24.0,True,0.25637196158533176,,,57,16,32,9
+24.0,36.0,True,0.22862477303427553,,,57,29,10,18
+36.0,48.0,False,,不可估计,horizon 36 targets time 48 but pooled follow-up support ends at 42,57,0,0,0

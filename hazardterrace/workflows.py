@@ -17,6 +17,7 @@ from .strata import groups
 from .calibration import expected_failures
 from .cluster_scores import cluster_scores
 from .sandwich import sandwich
+from .brier import Segment, compute_report, NOT_ESTIMABLE
 
 def run():
     c=example(); beta=(0.3,-0.2); t=evaluate(c,beta); numeric=finite_gradient(c,beta,ridge=0)
@@ -37,4 +38,36 @@ def run():
         assert all(isclose(fsum(score[i] for score in scores.values()), -value, abs_tol=1e-10) for i, value in enumerate(target))
     yield 'cluster scores', scores
     yield 'robust uncertainty', standard_errors(sandwich(c, e.coefficients))
+
+    # IPCW Brier validation on a multi-center sharded batch. The scenario
+    # includes a person whose two segments live at different centers (P1),
+    # a person lost before a horizon (P3), a pre-landmark failure (P5,
+    # excluded) and a horizon beyond follow-up support (h=3 -> 不可估计).
+    bmodel = publish(c, e)
+    x0 = tuple(0.0 for _ in e.coefficients)
+    bsegs = (
+        Segment('P1', 'A', 'mill', 0.0, 3.2, False, x0),   # transfer A -> B at 3.2
+        Segment('P1', 'B', 'mill', 3.2, 5.0, True, x0),    # terminal event at B
+        Segment('P2', 'A', 'mill', 0.0, 4.0, True, x0),    # event in horizon h=1
+        Segment('P3', 'B', 'yard', 0.0, 4.5, False, x0),  # lost at 4.5 (< target 5/6)
+        Segment('P4', 'B', 'yard', 1.0, 5.5, False, x0), # followed past targets 4,5
+        Segment('P5', 'A', 'yard', 0.0, 2.0, True, x0),   # failed before t0=3 -> excluded
+        Segment('P6', 'A', 'yard', 0.5, 5.5, False, x0),  # followed to 5.5
+    )
+    bby = {
+        'A': tuple(s for s in bsegs if s.center == 'A'),
+        'B': tuple(s for s in bsegs if s.center == 'B'),
+    }
+    brep = compute_report(bsegs, bmodel, 3.0, (1.0, 2.0, 3.0),
+                          boundary='risk_set', segments_by_center=bby)
+    assert brep.n_evaluation == 5, brep.n_evaluation
+    assert [s.estimable for s in brep.scores] == [True, True, False]
+    assert all(s.brier is not None and s.brier > 0 for s in brep.scores[:2])
+    assert brep.scores[2].brier is None
+    assert brep.reconciliation['consistent']
+    assert brep.reconciliation['max_abs_brier_diff'] < 1e-12
+    yield 'brier ipcw', {
+        f'{s.horizon:g}': (round(s.brier, 6) if s.estimable else NOT_ESTIMABLE)
+        for s in brep.scores
+    }
 

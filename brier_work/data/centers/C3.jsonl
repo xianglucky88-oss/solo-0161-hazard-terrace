@@ -1,0 +1,14 @@
+{"person_id": "V004", "center": "C3", "stratum": "low", "start": 0.06, "stop": 12.95, "event": false, "features": [-0.59, 0.972], "feature_time": 0.06}
+{"person_id": "V007", "center": "C3", "stratum": "high", "start": 4.11, "stop": 19.4, "event": false, "features": [1.126, 0.113], "feature_time": 4.11, "note": "forced_loss_to_followup"}
+{"person_id": "V010", "center": "C3", "stratum": "low", "start": 1.42, "stop": 20.34, "event": true, "features": [-0.399, -1.102], "feature_time": 1.42}
+{"person_id": "V016", "center": "C3", "stratum": "high", "start": 8.36, "stop": 28.28, "event": false, "features": [-1.377, 0.981], "feature_time": 8.36}
+{"person_id": "V022", "center": "C3", "stratum": "high", "start": 8.36, "stop": 26.65, "event": true, "features": [-0.72, -1.3], "feature_time": 8.36}
+{"person_id": "V023", "center": "C3", "stratum": "low", "start": 8.44, "stop": 17.62, "event": false, "features": [0.524, 0.519], "feature_time": 8.44, "note": "forced_loss_to_followup"}
+{"person_id": "V028", "center": "C3", "stratum": "high", "start": 6.26, "stop": 10.42, "event": false, "features": [-0.367, 0.13], "feature_time": 6.26}
+{"person_id": "V034", "center": "C3", "stratum": "high", "start": 9.23, "stop": 30.0, "event": false, "features": [0.168, 0.355], "feature_time": 9.23}
+{"person_id": "V040", "center": "C3", "stratum": "high", "start": 7.58, "stop": 10.13, "event": false, "features": [1.061, -0.898], "feature_time": 7.58}
+{"person_id": "V046", "center": "C3", "stratum": "low", "start": 1.17, "stop": 13.12, "event": true, "features": [-0.591, -0.287], "feature_time": 1.17}
+{"person_id": "V052", "center": "C3", "stratum": "low", "start": 3.21, "stop": 30.0, "event": false, "features": [0.322, -0.789], "feature_time": 3.21}
+{"person_id": "V058", "center": "C3", "stratum": "high", "start": 4.34, "stop": 14.2, "event": false, "features": [0.073, -0.167], "feature_time": 4.34}
+{"person_id": "V064", "center": "C3", "stratum": "low", "start": 9.19, "stop": 10.33, "event": false, "features": [-0.313, 0.16], "feature_time": 9.19}
+{"person_id": "V070", "center": "C3", "stratum": "high", "start": 5.93, "stop": 15.27, "event": true, "features": [0.859, -0.24], "feature_time": 5.93}

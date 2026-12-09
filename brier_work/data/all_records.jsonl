@@ -1,0 +1,80 @@
+{"person_id": "V001", "center": "C1", "stratum": "high", "start": 6.87, "stop": 37.85, "event": true, "features": [-0.354, 1.071], "feature_time": 6.87}
+{"person_id": "V002", "center": "C2", "stratum": "high", "start": 9.45, "stop": 15.0, "event": true, "features": [-0.509, -0.141], "feature_time": 9.45}
+{"person_id": "V003", "center": "C2", "stratum": "low", "start": 8.44, "stop": 23.45, "event": false, "features": [-1.051, -0.544], "feature_time": 8.44}
+{"person_id": "V004", "center": "C3", "stratum": "low", "start": 0.06, "stop": 12.95, "event": false, "features": [-0.59, 0.972], "feature_time": 0.06}
+{"person_id": "V005", "center": "C1", "stratum": "low", "start": 0.35, "stop": 22.07, "event": true, "features": [-0.45, 0.91], "feature_time": 0.35}
+{"person_id": "V006", "center": "C1", "stratum": "low", "start": 2.68, "stop": 42.0, "event": false, "features": [0.159, 0.473], "feature_time": 2.68}
+{"person_id": "V007", "center": "C3", "stratum": "high", "start": 4.11, "stop": 19.4, "event": false, "features": [1.126, 0.113], "feature_time": 4.11, "note": "forced_loss_to_followup"}
+{"person_id": "V008", "center": "C2", "stratum": "low", "start": 9.55, "stop": 14.0, "event": false, "features": [0.667, 0.587], "feature_time": 9.55, "note": "transfer_to_another_center"}
+{"person_id": "V008", "center": "C1", "stratum": "low", "start": 14.0, "stop": 24.0, "event": true, "features": [0.667, 0.587], "feature_time": 14.0, "note": "followup_at_receiving_center"}
+{"person_id": "V009", "center": "C2", "stratum": "low", "start": 9.01, "stop": 19.18, "event": true, "features": [-1.534, -0.564], "feature_time": 9.01}
+{"person_id": "V010", "center": "C3", "stratum": "low", "start": 1.42, "stop": 20.34, "event": true, "features": [-0.399, -1.102], "feature_time": 1.42}
+{"person_id": "V011", "center": "C1", "stratum": "high", "start": 6.96, "stop": 30.32, "event": true, "features": [0.24, 0.681], "feature_time": 6.96}
+{"person_id": "V012", "center": "C1", "stratum": "low", "start": 3.51, "stop": 20.44, "event": true, "features": [0.85, -0.02], "feature_time": 3.51}
+{"person_id": "V013", "center": "C1", "stratum": "low", "start": 9.64, "stop": 22.3, "event": true, "features": [2.11, 0.698], "feature_time": 9.64}
+{"person_id": "V014", "center": "C2", "stratum": "low", "start": 7.51, "stop": 10.24, "event": false, "features": [-0.294, 0.71], "feature_time": 7.51}
+{"person_id": "V015", "center": "C2", "stratum": "low", "start": 4.46, "stop": 11.36, "event": true, "features": [0.036, -0.391], "feature_time": 4.46}
+{"person_id": "V016", "center": "C3", "stratum": "high", "start": 8.36, "stop": 28.28, "event": false, "features": [-1.377, 0.981], "feature_time": 8.36}
+{"person_id": "V017", "center": "C1", "stratum": "low", "start": 1.46, "stop": 16.0, "event": false, "features": [0.422, 0.292], "feature_time": 1.46, "note": "transfer_to_another_center"}
+{"person_id": "V017", "center": "C2", "stratum": "low", "start": 16.0, "stop": 27.0, "event": false, "features": [-0.378, 1.092], "feature_time": 16.0, "note": "followup_at_receiving_center"}
+{"person_id": "V018", "center": "C1", "stratum": "low", "start": 8.51, "stop": 40.81, "event": true, "features": [0.042, -0.169], "feature_time": 8.51}
+{"person_id": "V019", "center": "C1", "stratum": "low", "start": 5.84, "stop": 7.31, "event": false, "features": [0.31, 0.254], "feature_time": 5.84}
+{"person_id": "V020", "center": "C2", "stratum": "high", "start": 1.54, "stop": 7.48, "event": true, "features": [-1.834, -0.879], "feature_time": 1.54}
+{"person_id": "V021", "center": "C2", "stratum": "high", "start": 4.98, "stop": 26.31, "event": false, "features": [-0.859, -0.036], "feature_time": 4.98}
+{"person_id": "V022", "center": "C3", "stratum": "high", "start": 8.36, "stop": 26.65, "event": true, "features": [-0.72, -1.3], "feature_time": 8.36}
+{"person_id": "V023", "center": "C3", "stratum": "low", "start": 8.44, "stop": 17.62, "event": false, "features": [0.524, 0.519], "feature_time": 8.44, "note": "forced_loss_to_followup"}
+{"person_id": "V024", "center": "C1", "stratum": "low", "start": 3.49, "stop": 7.38, "event": false, "features": [0.504, -1.842], "feature_time": 3.49}
+{"person_id": "V025", "center": "C1", "stratum": "low", "start": 5.47, "stop": 12.38, "event": true, "features": [-1.337, -1.138], "feature_time": 5.47}
+{"person_id": "V026", "center": "C2", "stratum": "low", "start": 4.35, "stop": 18.0, "event": false, "features": [1.066, -0.977], "feature_time": 4.35, "note": "transfer_to_another_center"}
+{"person_id": "V026", "center": "C1", "stratum": "low", "start": 18.0, "stop": 30.0, "event": true, "features": [1.066, -0.977], "feature_time": 18.0, "note": "followup_at_receiving_center"}
+{"person_id": "V027", "center": "C2", "stratum": "high", "start": 3.11, "stop": 37.7, "event": true, "features": [0.554, 0.279], "feature_time": 3.11}
+{"person_id": "V028", "center": "C3", "stratum": "high", "start": 6.26, "stop": 10.42, "event": false, "features": [-0.367, 0.13], "feature_time": 6.26}
+{"person_id": "V029", "center": "C1", "stratum": "high", "start": 1.08, "stop": 26.21, "event": true, "features": [-1.257, -0.653], "feature_time": 1.08}
+{"person_id": "V030", "center": "C1", "stratum": "low", "start": 1.93, "stop": 4.95, "event": true, "features": [1.717, 0.572], "feature_time": 1.93}
+{"person_id": "V031", "center": "C1", "stratum": "high", "start": 1.23, "stop": 25.87, "event": true, "features": [1.294, 1.317], "feature_time": 1.23}
+{"person_id": "V032", "center": "C2", "stratum": "high", "start": 4.5, "stop": 7.39, "event": true, "features": [-0.1, -0.565], "feature_time": 4.5}
+{"person_id": "V033", "center": "C2", "stratum": "high", "start": 8.33, "stop": 40.0, "event": false, "features": [-1.341, -0.25], "feature_time": 8.33}
+{"person_id": "V034", "center": "C3", "stratum": "high", "start": 9.23, "stop": 30.0, "event": false, "features": [0.168, 0.355], "feature_time": 9.23}
+{"person_id": "V035", "center": "C1", "stratum": "low", "start": 3.33, "stop": 20.0, "event": false, "features": [2.103, 1.407], "feature_time": 3.33, "note": "transfer_to_another_center"}
+{"person_id": "V035", "center": "C2", "stratum": "low", "start": 20.0, "stop": 33.0, "event": false, "features": [1.303, 2.207], "feature_time": 20.0, "note": "followup_at_receiving_center"}
+{"person_id": "V036", "center": "C1", "stratum": "low", "start": 1.74, "stop": 42.0, "event": false, "features": [-0.092, 1.083], "feature_time": 1.74}
+{"person_id": "V037", "center": "C1", "stratum": "low", "start": 9.31, "stop": 42.0, "event": false, "features": [0.452, 0.061], "feature_time": 9.31}
+{"person_id": "V038", "center": "C2", "stratum": "low", "start": 6.53, "stop": 19.66, "event": true, "features": [1.132, 0.44], "feature_time": 6.53}
+{"person_id": "V039", "center": "C2", "stratum": "high", "start": 6.9, "stop": 40.0, "event": false, "features": [-0.986, 1.148], "feature_time": 6.9}
+{"person_id": "V040", "center": "C3", "stratum": "high", "start": 7.58, "stop": 10.13, "event": false, "features": [1.061, -0.898], "feature_time": 7.58}
+{"person_id": "V041", "center": "C1", "stratum": "high", "start": 3.08, "stop": 7.15, "event": true, "features": [1.296, 0.42], "feature_time": 3.08}
+{"person_id": "V042", "center": "C1", "stratum": "high", "start": 3.36, "stop": 10.88, "event": true, "features": [-0.681, 0.37], "feature_time": 3.36}
+{"person_id": "V043", "center": "C1", "stratum": "low", "start": 8.2, "stop": 25.07, "event": true, "features": [0.549, 0.794], "feature_time": 8.2}
+{"person_id": "V044", "center": "C2", "stratum": "low", "start": 8.13, "stop": 14.0, "event": false, "features": [0.973, 2.209], "feature_time": 8.13, "note": "transfer_to_another_center"}
+{"person_id": "V044", "center": "C1", "stratum": "low", "start": 14.0, "stop": 36.0, "event": true, "features": [0.973, 2.209], "feature_time": 14.0, "note": "followup_at_receiving_center"}
+{"person_id": "V045", "center": "C2", "stratum": "high", "start": 6.75, "stop": 12.03, "event": true, "features": [-1.568, 2.418], "feature_time": 6.75}
+{"person_id": "V046", "center": "C3", "stratum": "low", "start": 1.17, "stop": 13.12, "event": true, "features": [-0.591, -0.287], "feature_time": 1.17}
+{"person_id": "V047", "center": "C1", "stratum": "low", "start": 0.29, "stop": 21.69, "event": true, "features": [-0.682, -1.625], "feature_time": 0.29}
+{"person_id": "V048", "center": "C1", "stratum": "low", "start": 3.55, "stop": 33.4, "event": false, "features": [-0.498, -0.247], "feature_time": 3.55}
+{"person_id": "V049", "center": "C1", "stratum": "high", "start": 1.68, "stop": 8.33, "event": false, "features": [1.497, 0.015], "feature_time": 1.68}
+{"person_id": "V050", "center": "C2", "stratum": "high", "start": 7.09, "stop": 9.66, "event": true, "features": [-0.61, 0.693], "feature_time": 7.09}
+{"person_id": "V051", "center": "C2", "stratum": "low", "start": 4.17, "stop": 40.0, "event": false, "features": [-0.037, 0.509], "feature_time": 4.17}
+{"person_id": "V052", "center": "C3", "stratum": "low", "start": 3.21, "stop": 30.0, "event": false, "features": [0.322, -0.789], "feature_time": 3.21}
+{"person_id": "V053", "center": "C1", "stratum": "low", "start": 0.22, "stop": 16.0, "event": false, "features": [1.775, 0.751], "feature_time": 0.22, "note": "transfer_to_another_center"}
+{"person_id": "V053", "center": "C2", "stratum": "low", "start": 16.0, "stop": 24.0, "event": false, "features": [1.775, 0.751], "feature_time": 16.0, "note": "followup_at_receiving_center"}
+{"person_id": "V054", "center": "C1", "stratum": "low", "start": 1.73, "stop": 29.99, "event": true, "features": [0.125, -0.867], "feature_time": 1.73}
+{"person_id": "V055", "center": "C1", "stratum": "low", "start": 9.84, "stop": 15.38, "event": true, "features": [1.119, -1.147], "feature_time": 9.84}
+{"person_id": "V056", "center": "C2", "stratum": "low", "start": 4.19, "stop": 31.15, "event": true, "features": [-0.283, -1.722], "feature_time": 4.19}
+{"person_id": "V057", "center": "C2", "stratum": "low", "start": 7.43, "stop": 11.83, "event": true, "features": [0.133, -0.469], "feature_time": 7.43}
+{"person_id": "V058", "center": "C3", "stratum": "high", "start": 4.34, "stop": 14.2, "event": false, "features": [0.073, -0.167], "feature_time": 4.34}
+{"person_id": "V059", "center": "C1", "stratum": "low", "start": 3.48, "stop": 29.56, "event": true, "features": [-0.359, -0.357], "feature_time": 3.48}
+{"person_id": "V060", "center": "C1", "stratum": "high", "start": 2.18, "stop": 16.82, "event": true, "features": [-0.745, -0.403], "feature_time": 2.18}
+{"person_id": "V061", "center": "C1", "stratum": "low", "start": 5.26, "stop": 16.47, "event": true, "features": [-0.921, -0.117], "feature_time": 5.26}
+{"person_id": "V062", "center": "C2", "stratum": "low", "start": 6.51, "stop": 18.0, "event": false, "features": [0.353, 0.412], "feature_time": 6.51, "note": "transfer_to_another_center"}
+{"person_id": "V062", "center": "C1", "stratum": "low", "start": 18.0, "stop": 27.0, "event": true, "features": [1.253, -0.288], "feature_time": 18.0, "note": "followup_at_receiving_center"}
+{"person_id": "V063", "center": "C2", "stratum": "high", "start": 1.65, "stop": 40.0, "event": false, "features": [0.155, 1.23], "feature_time": 1.65}
+{"person_id": "V064", "center": "C3", "stratum": "low", "start": 9.19, "stop": 10.33, "event": false, "features": [-0.313, 0.16], "feature_time": 9.19}
+{"person_id": "V065", "center": "C1", "stratum": "low", "start": 9.52, "stop": 13.32, "event": false, "features": [0.787, 1.931], "feature_time": 9.52}
+{"person_id": "V066", "center": "C1", "stratum": "low", "start": 3.43, "stop": 12.45, "event": false, "features": [0.795, -1.27], "feature_time": 3.43}
+{"person_id": "V067", "center": "C1", "stratum": "high", "start": 0.92, "stop": 21.09, "event": false, "features": [0.977, 1.2], "feature_time": 0.92}
+{"person_id": "V068", "center": "C2", "stratum": "low", "start": 3.84, "stop": 24.03, "event": true, "features": [0.595, -0.429], "feature_time": 3.84}
+{"person_id": "V069", "center": "C2", "stratum": "high", "start": 6.55, "stop": 22.1, "event": false, "features": [-1.692, -1.191], "feature_time": 6.55}
+{"person_id": "V070", "center": "C3", "stratum": "high", "start": 5.93, "stop": 15.27, "event": true, "features": [0.859, -0.24], "feature_time": 5.93}
+{"person_id": "V071", "center": "C1", "stratum": "low", "start": 0.06, "stop": 20.0, "event": false, "features": [-1.012, 1.0], "feature_time": 0.06, "note": "transfer_to_another_center"}
+{"person_id": "V071", "center": "C2", "stratum": "low", "start": 20.0, "stop": 30.0, "event": false, "features": [-1.012, 1.0], "feature_time": 20.0, "note": "followup_at_receiving_center"}
+{"person_id": "V072", "center": "C1", "stratum": "low", "start": 1.1, "stop": 34.42, "event": true, "features": [0.596, 0.497], "feature_time": 1.1}

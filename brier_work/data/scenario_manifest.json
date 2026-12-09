@@ -1,0 +1,48 @@
+{
+  "seed": 20261209,
+  "landmark": 12.0,
+  "horizons": [
+    6.0,
+    12.0,
+    24.0,
+    36.0
+  ],
+  "n_persons": 72,
+  "transfer_persons": [
+    "V008",
+    "V017",
+    "V026",
+    "V035",
+    "V044",
+    "V053",
+    "V062",
+    "V071"
+  ],
+  "covariate_update_persons": [
+    "V017",
+    "V035",
+    "V062"
+  ],
+  "forced_lost": [
+    "V007",
+    "V023"
+  ],
+  "center_censor_rate": {
+    "C1": 0.006,
+    "C2": 0.012,
+    "C3": 0.03
+  },
+  "center_admin_cap": {
+    "C1": 42.0,
+    "C2": 40.0,
+    "C3": 30.0
+  },
+  "beta_true": [
+    0.55,
+    -0.4
+  ],
+  "beta_published": [
+    0.534406,
+    -0.334078
+  ]
+}
