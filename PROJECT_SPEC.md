@@ -32,6 +32,8 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 - `hazardterrace/survival.py` — Predict conditional survival using interval hazard increments.
 - `hazardterrace/model.py` — Bind shared coefficients to the exact per-stratum fitted baseline.
 - `hazardterrace/shards.py` — Assemble separately owned cohorts without losing subject interval identity.
+- `hazardterrace/federation.py` — Fit the shared stratified likelihood from site-local risk moments without moving follow-up detail.
+- `hazardterrace/federated_training.py` — Drive the same damped Newton/Armijo walk through a federated coordinator.
 - `hazardterrace/predict_batch.py` — Preserve caller identity when scoring a mixed-stratum batch.
 - `hazardterrace/concordance.py` — Compare eligible risk orderings in each stratum with entry-time checks.
 - `hazardterrace/censor_curve.py` — Estimate censoring survival using delayed-entry risk sets.
@@ -63,5 +65,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `observed_expected`：返回可比较的观察和期望结果。缺少分层基线时无法估计。
 - `cluster_scores`：主体分数合计等于未惩罚分数。多段随访如果分开归属会改变聚类分数。
 - `robust_uncertainty`：以主体为聚类单位给出稳健协方差。信息矩阵奇异时无法计算。
+- `distributed_fit`：随访明细留在各中心时，共同拟合的系数与主体稳健标准误与集中拟合一致。
 
 公开工作流使用离线样例。测试套件延期。

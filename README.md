@@ -22,6 +22,26 @@ python3 -B -m hazardterrace
 - `observed/expected`：返回可比较的观察和期望结果
 - `cluster scores`：主体分数合计等于未惩罚分数
 - `robust uncertainty`：以主体为聚类单位给出稳健协方差
+- `distributed fit`：随访明细留在各中心时，共同拟合的系数与主体稳健标准误等于集中拟合
+
+## 不汇合明细的共同拟合
+
+`hazardterrace.federation` 在不移动任何随访区间的前提下拟合同一份分层 Cox 模型：
+
+- 每个 `LocalSite` 仅持有本中心的 `Cohort`，受试者的相邻区间可以分属不同中心；
+- 协调方 `Coordinator` 汇总的只是可加的风险矩与按主体合计的分数，从不读取行级明细；
+- 风险集采用开口入组、闭口退出（`start < t <= stop`），迟入组者只在实际在险时点参与；
+- 各层事件时刻取各中心失败时刻的并集，同一时刻即使分布在不同中心也进入同一个 Efron 分母；
+- 每次牛顿迭代先用一轮标量消息确定全局稳定偏移，再在该统一偏移上汇总风险矩，数值路径与
+  集中式 `risk_moments`/`objective.evaluate` 完全同构，因此系数、信息矩阵和以主体为单位的
+  稳健（三明治）不确定度都与集中拟合一致到浮点求和顺序。
+
+完整的多中心合成数据对拍（含跨中心分段、迟入组、跨中心同刻事件，以及 Breslow 旁路）位于
+`federation_demo/run_demo.py`，在仓库根目录运行：
+
+```sh
+python3 -B federation_demo/run_demo.py
+```
 
 ## 库入口
 

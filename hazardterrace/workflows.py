@@ -17,6 +17,8 @@ from .strata import groups
 from .calibration import expected_failures
 from .cluster_scores import cluster_scores
 from .sandwich import sandwich
+from .federation import Coordinator, LocalSite
+from .federated_training import fit_federated
 
 def run():
     c=example(); beta=(0.3,-0.2); t=evaluate(c,beta); numeric=finite_gradient(c,beta,ridge=0)
@@ -37,4 +39,23 @@ def run():
         assert all(isclose(fsum(score[i] for score in scores.values()), -value, abs_tol=1e-10) for i, value in enumerate(target))
     yield 'cluster scores', scores
     yield 'robust uncertainty', standard_errors(sandwich(c, e.coefficients))
+    # Same fit with the follow-up detail kept on separate sites: shard the
+    # cohort by rows, drive a Coordinator over the local sites, and require the
+    # shared coefficients and subject-clustered robust SE to equal the pooled
+    # answer to machine precision.
+    shard_a = Cohort(c.rows[::2])
+    shard_b = Cohort(c.rows[1::2])
+    coordinator = Coordinator(
+        (LocalSite('alpha', shard_a), LocalSite('beta', shard_b)),
+        method='efron', ridge=0.1)
+    distributed = fit_federated(coordinator)
+    assert distributed.converged
+    assert all(isclose(a, b, abs_tol=1e-12)
+               for a, b in zip(distributed.coefficients, e.coefficients))
+    pooled_robust = standard_errors(sandwich(c, e.coefficients))
+    distributed_robust = coordinator.robust_standard_errors(
+        distributed.coefficients)
+    assert all(isclose(a, b, abs_tol=1e-12)
+               for a, b in zip(pooled_robust, distributed_robust))
+    yield 'distributed fit', (distributed.coefficients, distributed_robust)
 
