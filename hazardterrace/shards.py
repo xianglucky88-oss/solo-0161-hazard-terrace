@@ -4,4 +4,3 @@ def combine(shards):
     material=tuple(row for shard in shards for row in shard.rows)
     if len(set(material))!=len(material): raise ValueError('duplicate observation')
     return Cohort(tuple(sorted(material,key=lambda r:(r.subject,r.start,r.stop))))
-

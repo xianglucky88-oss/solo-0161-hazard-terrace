@@ -10,4 +10,3 @@ def factor(matrix):
                 lower[i][j]=sqrt(residual)
             else: lower[i][j]=residual/lower[j][j]
     return lower
-

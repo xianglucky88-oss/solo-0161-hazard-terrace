@@ -11,4 +11,3 @@ def censor_curve(rows):
     for time,n in sorted(counts.items()):
         product*=1-n/len(at_risk(rows,time)); result.append((time,product))
     return tuple(result)
-

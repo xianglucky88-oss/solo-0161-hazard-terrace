@@ -12,4 +12,3 @@ def collect(rows,scores,offset):
     if not rows: raise ValueError('empty moment set')
     weights=[exp(scores[r]-offset) for r in rows]; n=len(rows[0].features)
     return Moments(fsum(weights),tuple(fsum(w*r.features[i] for w,r in zip(weights,rows)) for i in range(n)),tuple(tuple(fsum(w*r.features[i]*r.features[j] for w,r in zip(weights,rows)) for j in range(n)) for i in range(n)))
-

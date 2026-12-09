@@ -9,4 +9,3 @@ def conditional_survival(increments,beta,features,entry,query):
     if high>7: return 0.0
     mass=exp(high)*fsum(exp(x-high) for x in terms)
     return exp(-mass)
-

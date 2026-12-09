@@ -5,4 +5,3 @@ def denominators(risk,event,count,method):
         moment=risk.minus(event,k/count) if method=='efron' else risk
         if moment.mass<=0: raise ArithmeticError('empty denominator')
         yield moment
-

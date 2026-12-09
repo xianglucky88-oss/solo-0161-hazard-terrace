@@ -19,4 +19,3 @@ def event_terms(rows,tied,time,scores,method):
             grad[i]+=mean[i]
             for j in range(n): info[i][j]+=m.second[i][j]/m.mass-mean[i]*mean[j]
     return Terms(loss,tuple(grad),tuple(map(tuple,info)))
-

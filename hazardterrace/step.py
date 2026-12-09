@@ -7,4 +7,3 @@ def direction(terms):
         try: return solve(matrix,tuple(-x for x in terms.gradient))
         except ArithmeticError: continue
     raise ArithmeticError('no positive information direction')
-

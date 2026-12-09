@@ -23,4 +23,3 @@ def fit(cohort,initial=None,method='efron',ridge=0.1,max_iter=60,tolerance=1e-8)
         if accepted is None: break
         beta,terms,alpha=accepted; trace.append(terms.loss)
     return Fit(beta,terms.loss,len(trace)-1,max(map(abs,terms.gradient))<=tolerance,tuple(trace),method)
-

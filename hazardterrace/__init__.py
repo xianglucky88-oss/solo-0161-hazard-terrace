@@ -5,4 +5,3 @@ from .objective import evaluate
 from .training import Fit,fit
 from .model import Model,publish
 from .predict_batch import Query,predict
-

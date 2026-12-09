@@ -14,4 +14,3 @@ def residuals(cohort,beta,method='efron'):
             values=tuple(fsum(r.features[i] for r in tied)-fsum(m.first[i]/m.mass for m in moments) for i in range(cohort.dimension))
             result.append((key,t,values))
     return tuple(result)
-

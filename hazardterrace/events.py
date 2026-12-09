@@ -4,4 +4,3 @@ def failures(rows):
     for row in rows:
         if row.event: result.setdefault(row.stop,[]).append(row)
     return tuple((t,tuple(result[t])) for t in sorted(result))
-

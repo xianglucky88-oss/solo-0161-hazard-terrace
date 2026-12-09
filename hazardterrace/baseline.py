@@ -9,4 +9,3 @@ def log_increments(rows,beta,method):
         offset,risk,event=risk_moments(rows,tied,t,scores)
         result.append((t,log(fsum(1/m.mass for m in denominators(risk,event,len(tied),method)))-offset))
     return tuple(result)
-

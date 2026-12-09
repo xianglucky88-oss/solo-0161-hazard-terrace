@@ -6,4 +6,3 @@ def dot(a,b):
 def zeros(n): return [0.0]*n
 def outer(x): return [[a*b for b in x] for a in x]
 def axpy(a,b,scale): return [x+scale*y for x,y in zip(a,b)]
-

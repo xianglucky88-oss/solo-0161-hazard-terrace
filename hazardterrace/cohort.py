@@ -16,4 +16,3 @@ class Cohort:
                 raise ValueError('inconsistent subject history')
     @property
     def dimension(self): return len(self.rows[0].features)
-

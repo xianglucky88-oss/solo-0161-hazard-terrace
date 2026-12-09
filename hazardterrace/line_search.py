@@ -9,4 +9,3 @@ def search(cohort,beta,terms,step,method,ridge):
         if result.loss<=terms.loss+1e-4*alpha*slope: return candidate,result,alpha
         alpha*=0.5
     return None
-

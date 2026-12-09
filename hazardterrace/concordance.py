@@ -11,4 +11,3 @@ def concordance(cohort,beta):
                 pairs+=1; delta=dot(beta,a.features)-dot(beta,b.features)
                 wins+=1 if delta>0 else 0.5 if delta==0 else 0
     return None if not pairs else wins/pairs
-

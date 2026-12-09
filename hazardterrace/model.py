@@ -17,4 +17,3 @@ def publish(cohort,fit,method=None):
         raise ValueError('publication tie rule differs from fitted objective')
     method = fit.method
     return Model(fit.coefficients,method,tuple((key,log_increments(rows,fit.coefficients,method)) for key,rows in groups(cohort).items()))
-

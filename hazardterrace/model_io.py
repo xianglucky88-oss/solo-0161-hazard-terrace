@@ -12,4 +12,3 @@ def loads(data):
         rows.append((key,pairs))
     if len({x[0] for x in rows})!=len(rows): raise ValueError('duplicate stratum')
     return Model(beta,method,tuple(rows))
-

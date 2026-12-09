@@ -7,4 +7,3 @@ def risk_moments(rows,tied,time,scores):
     risk=at_risk(rows,time)
     scale=max(scores[r] for r in risk)
     return scale,collect(risk,scores,scale),collect(tied,scores,scale)
-

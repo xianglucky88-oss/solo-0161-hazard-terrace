@@ -11,4 +11,3 @@ class Query:
 def predict(model,queries):
     if len({q.key for q in queries})!=len(queries): raise ValueError('duplicate query')
     return {q.key:tuple(model.survival(q.stratum,q.features,q.entry,t) for t in q.times) for q in queries}
-

@@ -16,4 +16,3 @@ class Observation:
         if not self.features or not all(map(isfinite, self.features)):
             raise ValueError('invalid covariates')
         if type(self.event) is not bool: raise ValueError('event must be Boolean')
-
