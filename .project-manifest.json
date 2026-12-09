@@ -1,0 +1,552 @@
+{
+  "name": "solo-0161-hazard-terrace",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "hazardterrace.records",
+      "responsibility": "Immutable start-stop cohort observations and validation.",
+      "paths": [
+        "hazardterrace/records.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.cohort",
+      "responsibility": "Validate cohort feature dimensions and non-overlapping subject intervals.",
+      "paths": [
+        "hazardterrace/cohort.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.strata",
+      "responsibility": "Deterministic grouping by baseline hazard population.",
+      "paths": [
+        "hazardterrace/strata.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.events",
+      "responsibility": "Identify unique failure instants and tied event groups.",
+      "paths": [
+        "hazardterrace/events.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.membership",
+      "responsibility": "Apply open-entry, closed-exit risk-set membership.",
+      "paths": [
+        "hazardterrace/membership.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.algebra",
+      "responsibility": "Small dense vector and symmetric matrix arithmetic.",
+      "paths": [
+        "hazardterrace/algebra.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.moments",
+      "responsibility": "Accumulate scaled zeroth, first and second risk moments.",
+      "paths": [
+        "hazardterrace/moments.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.risk",
+      "responsibility": "Compute linear predictors and shared scaling per event risk set.",
+      "paths": [
+        "hazardterrace/risk.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.ties",
+      "responsibility": "Expand tied failures according to the selected likelihood convention.",
+      "paths": [
+        "hazardterrace/ties.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.contribution",
+      "responsibility": "Evaluate one failure group and observed information.",
+      "paths": [
+        "hazardterrace/contribution.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.objective",
+      "responsibility": "Reduce stratum-specific contributions and a shared ridge penalty.",
+      "paths": [
+        "hazardterrace/objective.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.cholesky",
+      "responsibility": "Factor a symmetric positive definite information matrix.",
+      "paths": [
+        "hazardterrace/cholesky.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.solve",
+      "responsibility": "Perform forward and backward substitution.",
+      "paths": [
+        "hazardterrace/solve.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.step",
+      "responsibility": "Select a damped Newton direction if information is ill-conditioned.",
+      "paths": [
+        "hazardterrace/step.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.line_search",
+      "responsibility": "Reject increases in penalized partial likelihood.",
+      "paths": [
+        "hazardterrace/line_search.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.training",
+      "responsibility": "Iterate accepted likelihood steps and report convergence.",
+      "paths": [
+        "hazardterrace/training.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.baseline",
+      "responsibility": "Estimate a stratum-specific cumulative baseline in log scale.",
+      "paths": [
+        "hazardterrace/baseline.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.survival",
+      "responsibility": "Predict conditional survival using interval hazard increments.",
+      "paths": [
+        "hazardterrace/survival.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.model",
+      "responsibility": "Bind shared coefficients to the exact per-stratum fitted baseline.",
+      "paths": [
+        "hazardterrace/model.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.shards",
+      "responsibility": "Assemble separately owned cohorts without losing subject interval identity.",
+      "paths": [
+        "hazardterrace/shards.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.predict_batch",
+      "responsibility": "Preserve caller identity when scoring a mixed-stratum batch.",
+      "paths": [
+        "hazardterrace/predict_batch.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.concordance",
+      "responsibility": "Compare eligible risk orderings in each stratum with entry-time checks.",
+      "paths": [
+        "hazardterrace/concordance.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.censor_curve",
+      "responsibility": "Estimate censoring survival using delayed-entry risk sets.",
+      "paths": [
+        "hazardterrace/censor_curve.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.residuals",
+      "responsibility": "Compute event-group Schoenfeld residuals for fitted coefficients.",
+      "paths": [
+        "hazardterrace/residuals.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.uncertainty",
+      "responsibility": "Invert observed information for coefficient standard errors.",
+      "paths": [
+        "hazardterrace/uncertainty.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.calibration",
+      "responsibility": "Compute predicted expected failures for final observed intervals.",
+      "paths": [
+        "hazardterrace/calibration.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.compare",
+      "responsibility": "Compare independent analytic and central-difference score derivatives.",
+      "paths": [
+        "hazardterrace/compare.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.fixtures",
+      "responsibility": "Provide a small cohort with tied failures and delayed entry.",
+      "paths": [
+        "hazardterrace/fixtures.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.model_io",
+      "responsibility": "Serialize and validate a published survival model.",
+      "paths": [
+        "hazardterrace/model_io.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.workflows",
+      "responsibility": "Exercise training, diagnostics, persistence and prediction through real library paths.",
+      "paths": [
+        "hazardterrace/workflows.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.__init__",
+      "responsibility": "Public cohort, objective, fit and survival API.",
+      "paths": [
+        "hazardterrace/__init__.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.__main__",
+      "responsibility": "Run the example survival workflows.",
+      "paths": [
+        "hazardterrace/__main__.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.cluster_scores",
+      "responsibility": "按主体分配风险分数",
+      "paths": [
+        "hazardterrace/cluster_scores.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.sandwich",
+      "responsibility": "计算聚类稳健协方差",
+      "paths": [
+        "hazardterrace/sandwich.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "analytic_score",
+      "name": "analytic score",
+      "entry": "hazardterrace/__main__.py",
+      "success": "解析梯度与有限差分一致",
+      "failure": "协变量尺寸错误或并列策略无效",
+      "verification": "python3 -B -m hazardterrace 'analytic score'",
+      "steps": [
+        "装载 analytic score 样例的公开输入",
+        "解析梯度与有限差分一致"
+      ],
+      "module_ids": [
+        "hazardterrace.cohort",
+        "hazardterrace.objective",
+        "hazardterrace.risk",
+        "hazardterrace.contribution",
+        "hazardterrace.compare"
+      ]
+    },
+    {
+      "id": "efron_and_breslow",
+      "name": "efron and breslow",
+      "entry": "hazardterrace/__main__.py",
+      "success": "两种并列估计均收敛并有独立轨迹",
+      "failure": "迭代耗尽时返回未收敛状态",
+      "verification": "python3 -B -m hazardterrace 'efron and breslow'",
+      "steps": [
+        "装载 efron and breslow 样例的公开输入",
+        "两种并列估计均收敛并有独立轨迹"
+      ],
+      "module_ids": [
+        "hazardterrace.events",
+        "hazardterrace.ties",
+        "hazardterrace.objective",
+        "hazardterrace.training",
+        "hazardterrace.line_search"
+      ]
+    },
+    {
+      "id": "conditional_predictions",
+      "name": "conditional predictions",
+      "entry": "hazardterrace/__main__.py",
+      "success": "按入组时刻条件化的分层曲线",
+      "failure": "未知分层或区间不合法",
+      "verification": "python3 -B -m hazardterrace 'conditional predictions'",
+      "steps": [
+        "装载 conditional predictions 样例的公开输入",
+        "按入组时刻条件化的分层曲线"
+      ],
+      "module_ids": [
+        "hazardterrace.baseline",
+        "hazardterrace.model",
+        "hazardterrace.survival",
+        "hazardterrace.predict_batch"
+      ]
+    },
+    {
+      "id": "reordered_cohort",
+      "name": "reordered cohort",
+      "entry": "hazardterrace/__main__.py",
+      "success": "交错输入重组后拟合结果一致",
+      "failure": "重复时段导致历史无效",
+      "verification": "python3 -B -m hazardterrace 'reordered cohort'",
+      "steps": [
+        "装载 reordered cohort 样例的公开输入",
+        "交错输入重组后拟合结果一致"
+      ],
+      "module_ids": [
+        "hazardterrace.shards",
+        "hazardterrace.cohort",
+        "hazardterrace.strata",
+        "hazardterrace.objective",
+        "hazardterrace.training"
+      ]
+    },
+    {
+      "id": "residual_score_closure",
+      "name": "residual score closure",
+      "entry": "hazardterrace/__main__.py",
+      "success": "事件残差汇总与未惩罚梯度一致",
+      "failure": "事件集合或分母语义漂移",
+      "verification": "python3 -B -m hazardterrace 'residual score closure'",
+      "steps": [
+        "装载 residual score closure 样例的公开输入",
+        "事件残差汇总与未惩罚梯度一致"
+      ],
+      "module_ids": [
+        "hazardterrace.risk",
+        "hazardterrace.ties",
+        "hazardterrace.residuals",
+        "hazardterrace.objective"
+      ]
+    },
+    {
+      "id": "standard_errors",
+      "name": "standard errors",
+      "entry": "hazardterrace/__main__.py",
+      "success": "返回可识别系数的标准误",
+      "failure": "信息矩阵非正定时拒绝",
+      "verification": "python3 -B -m hazardterrace 'standard errors'",
+      "steps": [
+        "装载 standard errors 样例的公开输入",
+        "返回可识别系数的标准误"
+      ],
+      "module_ids": [
+        "hazardterrace.objective",
+        "hazardterrace.uncertainty",
+        "hazardterrace.cholesky",
+        "hazardterrace.solve"
+      ]
+    },
+    {
+      "id": "model_round_trip",
+      "name": "model round trip",
+      "entry": "hazardterrace/__main__.py",
+      "success": "序列化后恢复同一基线及参数",
+      "failure": "非法基线步点不能读取",
+      "verification": "python3 -B -m hazardterrace 'model round trip'",
+      "steps": [
+        "装载 model round trip 样例的公开输入",
+        "序列化后恢复同一基线及参数"
+      ],
+      "module_ids": [
+        "hazardterrace.baseline",
+        "hazardterrace.model",
+        "hazardterrace.model_io",
+        "hazardterrace.survival"
+      ]
+    },
+    {
+      "id": "concordance",
+      "name": "concordance",
+      "entry": "hazardterrace/__main__.py",
+      "success": "使用可比较的随访对象形成排序一致性",
+      "failure": "无可比较对以显式空值记录",
+      "verification": "python3 -B -m hazardterrace concordance",
+      "steps": [
+        "装载 concordance 样例的公开输入",
+        "使用可比较的随访对象形成排序一致性"
+      ],
+      "module_ids": [
+        "hazardterrace.records",
+        "hazardterrace.cohort",
+        "hazardterrace.concordance",
+        "hazardterrace.algebra"
+      ]
+    },
+    {
+      "id": "censoring_survival",
+      "name": "censoring survival",
+      "entry": "hazardterrace/__main__.py",
+      "success": "每层输出删失生存阶跃",
+      "failure": "晚入组计入早期风险会改变跳变",
+      "verification": "python3 -B -m hazardterrace 'censoring survival'",
+      "steps": [
+        "装载 censoring survival 样例的公开输入",
+        "每层输出删失生存阶跃"
+      ],
+      "module_ids": [
+        "hazardterrace.strata",
+        "hazardterrace.membership",
+        "hazardterrace.censor_curve"
+      ]
+    },
+    {
+      "id": "observed_expected",
+      "name": "observed/expected",
+      "entry": "hazardterrace/__main__.py",
+      "success": "返回可比较的观察和期望结果",
+      "failure": "缺少分层基线时无法估计",
+      "verification": "python3 -B -m hazardterrace observed/expected",
+      "steps": [
+        "装载 observed/expected 样例的公开输入",
+        "返回可比较的观察和期望结果"
+      ],
+      "module_ids": [
+        "hazardterrace.baseline",
+        "hazardterrace.model",
+        "hazardterrace.survival",
+        "hazardterrace.calibration"
+      ]
+    },
+    {
+      "id": "cluster_scores",
+      "name": "cluster scores",
+      "entry": "hazardterrace/__main__.py",
+      "success": "主体分数合计等于未惩罚分数",
+      "failure": "多段随访如果分开归属会改变聚类分数",
+      "verification": "python3 -B -m hazardterrace 'cluster scores'",
+      "steps": [
+        "装载 cluster scores 样例的公开输入",
+        "主体分数合计等于未惩罚分数"
+      ],
+      "module_ids": [
+        "hazardterrace.events",
+        "hazardterrace.risk",
+        "hazardterrace.ties",
+        "hazardterrace.cluster_scores"
+      ]
+    },
+    {
+      "id": "robust_uncertainty",
+      "name": "robust uncertainty",
+      "entry": "hazardterrace/__main__.py",
+      "success": "以主体为聚类单位给出稳健协方差",
+      "failure": "信息矩阵奇异时无法计算",
+      "verification": "python3 -B -m hazardterrace 'robust uncertainty'",
+      "steps": [
+        "装载 robust uncertainty 样例的公开输入",
+        "以主体为聚类单位给出稳健协方差"
+      ],
+      "module_ids": [
+        "hazardterrace.cluster_scores",
+        "hazardterrace.uncertainty",
+        "hazardterrace.sandwich",
+        "hazardterrace.solve"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "analytic_score",
+        "description": "解析梯度与有限差分一致",
+        "workflow_ids": [
+          "analytic_score"
+        ]
+      },
+      {
+        "id": "efron_and_breslow",
+        "description": "两种并列估计均收敛并有独立轨迹",
+        "workflow_ids": [
+          "efron_and_breslow"
+        ]
+      },
+      {
+        "id": "conditional_predictions",
+        "description": "按入组时刻条件化的分层曲线",
+        "workflow_ids": [
+          "conditional_predictions"
+        ]
+      },
+      {
+        "id": "reordered_cohort",
+        "description": "交错输入重组后拟合结果一致",
+        "workflow_ids": [
+          "reordered_cohort"
+        ]
+      },
+      {
+        "id": "residual_score_closure",
+        "description": "事件残差汇总与未惩罚梯度一致",
+        "workflow_ids": [
+          "residual_score_closure"
+        ]
+      },
+      {
+        "id": "standard_errors",
+        "description": "返回可识别系数的标准误",
+        "workflow_ids": [
+          "standard_errors"
+        ]
+      },
+      {
+        "id": "model_round_trip",
+        "description": "序列化后恢复同一基线及参数",
+        "workflow_ids": [
+          "model_round_trip"
+        ]
+      },
+      {
+        "id": "concordance",
+        "description": "使用可比较的随访对象形成排序一致性",
+        "workflow_ids": [
+          "concordance"
+        ]
+      },
+      {
+        "id": "censoring_survival",
+        "description": "每层输出删失生存阶跃",
+        "workflow_ids": [
+          "censoring_survival"
+        ]
+      },
+      {
+        "id": "observed_expected",
+        "description": "返回可比较的观察和期望结果",
+        "workflow_ids": [
+          "observed_expected"
+        ]
+      },
+      {
+        "id": "cluster_scores",
+        "description": "主体分数合计等于未惩罚分数",
+        "workflow_ids": [
+          "cluster_scores"
+        ]
+      },
+      {
+        "id": "robust_uncertainty",
+        "description": "以主体为聚类单位给出稳健协方差",
+        "workflow_ids": [
+          "robust_uncertainty"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q hazardterrace",
+  "run_command": "python3 -B -m hazardterrace",
+  "workflow_checks": [
+    {
+      "workflow_id": "analytic_score",
+      "command": "python3 -B -m hazardterrace 'analytic score'"
+    },
+    {
+      "workflow_id": "efron_and_breslow",
+      "command": "python3 -B -m hazardterrace 'efron and breslow'"
+    },
+    {
+      "workflow_id": "conditional_predictions",
+      "command": "python3 -B -m hazardterrace 'conditional predictions'"
+    },
+    {
+      "workflow_id": "reordered_cohort",
+      "command": "python3 -B -m hazardterrace 'reordered cohort'"
+    },
+    {
+      "workflow_id": "residual_score_closure",
+      "command": "python3 -B -m hazardterrace 'residual score closure'"
+    },
+    {
+      "workflow_id": "standard_errors",
+      "command": "python3 -B -m hazardterrace 'standard errors'"
+    },
+    {
+      "workflow_id": "model_round_trip",
+      "command": "python3 -B -m hazardterrace 'model round trip'"
+    },
+    {
+      "workflow_id": "concordance",
+      "command": "python3 -B -m hazardterrace concordance"
+    },
+    {
+      "workflow_id": "censoring_survival",
+      "command": "python3 -B -m hazardterrace 'censoring survival'"
+    },
+    {
+      "workflow_id": "observed_expected",
+      "command": "python3 -B -m hazardterrace observed/expected"
+    },
+    {
+      "workflow_id": "cluster_scores",
+      "command": "python3 -B -m hazardterrace 'cluster scores'"
+    },
+    {
+      "workflow_id": "robust_uncertainty",
+      "command": "python3 -B -m hazardterrace 'robust uncertainty'"
+    }
+  ]
+}
