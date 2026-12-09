@@ -56,6 +56,22 @@
     {
       "workflow_id": "robust_uncertainty",
       "command": "python3 -B -m hazardterrace 'robust uncertainty'"
+    },
+    {
+      "workflow_id": "piecewise_score",
+      "command": "python3 -B -m hazardterrace 'piecewise score'"
+    },
+    {
+      "workflow_id": "federated_parity",
+      "command": "python3 -B -m hazardterrace 'federated parity'"
+    },
+    {
+      "workflow_id": "interval_censored_model",
+      "command": "python3 -B -m hazardterrace 'interval-censored model'"
+    },
+    {
+      "workflow_id": "interval_recovery",
+      "command": "python3 -B -m hazardterrace 'interval recovery'"
     }
   ]
 }

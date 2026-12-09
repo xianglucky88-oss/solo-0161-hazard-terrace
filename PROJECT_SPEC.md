@@ -42,6 +42,18 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 - `hazardterrace/fixtures.py` — Provide a small cohort with tied failures and delayed entry.
 - `hazardterrace/model_io.py` — Serialize and validate a published survival model.
 - `hazardterrace/workflows.py` — Exercise training, diagnostics, persistence and prediction through real library paths.
+- `hazardterrace/device_segments.py` — Immutable inspection/follow-up segments: censored, interval-censored gap and exact failure states.
+- `hazardterrace/device_cohort.py` — Validate complete device histories, adjacency and terminal-state rules.
+- `hazardterrace/device_shard.py` — Locally owned partial histories and centre-shard assembly.
+- `hazardterrace/bands.py` — Per-stratum time bands with piecewise-constant baseline hazards.
+- `hazardterrace/piecewise_exposure.py` — Clip segments onto bands and build additive exposure and gap moments.
+- `hazardterrace/piecewise_likelihood.py` — Stratified piecewise-exponential NLL with interval-censoring, centre summaries and merged gap terms.
+- `hazardterrace/piecewise_training.py` — Shared damped Newton/Armijo fitting for centralized and federated paths.
+- `hazardterrace/piecewise_model.py` — Publish per-band hazards and predict conditional piecewise survival.
+- `hazardterrace/piecewise_io.py` — Serialize and validate a published piecewise-exponential model.
+- `hazardterrace/piecewise_compare.py` — Cross-check piecewise analytic scores against finite differences.
+- `hazardterrace/device_fixtures.py` — Simulate inspection-driven interval-censored device cohorts and centre splits.
+- `hazardterrace/federation.py` — Centre/coordinator message protocol for federated fitting without moving records.
 - `hazardterrace/__init__.py` — Public cohort, objective, fit and survival API.
 - `hazardterrace/__main__.py` — Run the example survival workflows.
 
@@ -63,5 +75,9 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `observed_expected`：返回可比较的观察和期望结果。缺少分层基线时无法估计。
 - `cluster_scores`：主体分数合计等于未惩罚分数。多段随访如果分开归属会改变聚类分数。
 - `robust_uncertainty`：以主体为聚类单位给出稳健协方差。信息矩阵奇异时无法计算。
+- `piecewise_score`：分段常数风险模型的解析梯度、信息矩阵与有限差分一致。
+- `federated_parity`：中心分片（含跨中心的同一设备记录）联合拟合与集中计算的系数、损失逐位一致。
+- `interval_censored_model`：巡检区间删失设备纳入训练，发布模型的条件生存随时间和入组时刻单调，序列化可往返。
+- `interval_recovery`：从已知分段指数真值模拟的数据中恢复共享系数与各层基线风险。
 
 公开工作流使用离线样例。测试套件延期。

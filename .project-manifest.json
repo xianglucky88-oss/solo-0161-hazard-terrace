@@ -239,6 +239,90 @@
       "paths": [
         "hazardterrace/sandwich.py"
       ]
+    },
+    {
+      "id": "hazardterrace.device_segments",
+      "responsibility": "巡检/随访不可变分段与删失状态校验",
+      "paths": [
+        "hazardterrace/device_segments.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.device_cohort",
+      "responsibility": "完整设备历史的相邻性与终态校验",
+      "paths": [
+        "hazardterrace/device_cohort.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.device_shard",
+      "responsibility": "中心持有的部分设备历史与分片装配",
+      "paths": [
+        "hazardterrace/device_shard.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.bands",
+      "responsibility": "各层分段常数基线风险的时间带定义",
+      "paths": [
+        "hazardterrace/bands.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.piecewise_exposure",
+      "responsibility": "分段裁剪与可加暴露矩、间隙矩",
+      "paths": [
+        "hazardterrace/piecewise_exposure.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.piecewise_likelihood",
+      "responsibility": "含区间删失的分层分段指数负对数似然与中心汇总",
+      "paths": [
+        "hazardterrace/piecewise_likelihood.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.piecewise_training",
+      "responsibility": "集中式与联合式共用的阻尼牛顿拟合",
+      "paths": [
+        "hazardterrace/piecewise_training.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.piecewise_model",
+      "responsibility": "发布分段基线风险并预测条件生存",
+      "paths": [
+        "hazardterrace/piecewise_model.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.piecewise_io",
+      "responsibility": "分段指数模型的序列化与校验",
+      "paths": [
+        "hazardterrace/piecewise_io.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.piecewise_compare",
+      "responsibility": "分段模型解析梯度与有限差分对照",
+      "paths": [
+        "hazardterrace/piecewise_compare.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.device_fixtures",
+      "responsibility": "巡检区间删失设备队列与中心拆分模拟",
+      "paths": [
+        "hazardterrace/device_fixtures.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.federation",
+      "responsibility": "明细不出中心的联合拟合消息协议",
+      "paths": [
+        "hazardterrace/federation.py"
+      ]
     }
   ],
   "workflows": [
@@ -459,6 +543,98 @@
         "hazardterrace.sandwich",
         "hazardterrace.solve"
       ]
+    },
+    {
+      "id": "piecewise_score",
+      "name": "piecewise score",
+      "entry": "hazardterrace/__main__.py",
+      "success": "解析梯度与信息矩阵和有限差分一致",
+      "failure": "参数维度或时间带非法时拒绝",
+      "verification": "python3 -B -m hazardterrace 'piecewise score'",
+      "steps": [
+        "装载区间删失设备队列",
+        "解析梯度/信息与有限差分一致"
+      ],
+      "module_ids": [
+        "hazardterrace.device_segments",
+        "hazardterrace.device_cohort",
+        "hazardterrace.bands",
+        "hazardterrace.piecewise_exposure",
+        "hazardterrace.piecewise_likelihood",
+        "hazardterrace.piecewise_training",
+        "hazardterrace.piecewise_compare",
+        "hazardterrace.device_fixtures"
+      ]
+    },
+    {
+      "id": "federated_parity",
+      "name": "federated parity",
+      "entry": "hazardterrace/__main__.py",
+      "success": "联合拟合与集中计算的系数和损失逐位一致",
+      "failure": "分片维度不一致或设备历史重叠时拒绝",
+      "verification": "python3 -B -m hazardterrace 'federated parity'",
+      "steps": [
+        "按中心拆分设备记录（含跨中心设备）",
+        "联合拟合并与集中式结果对照"
+      ],
+      "module_ids": [
+        "hazardterrace.device_segments",
+        "hazardterrace.device_cohort",
+        "hazardterrace.bands",
+        "hazardterrace.piecewise_exposure",
+        "hazardterrace.piecewise_likelihood",
+        "hazardterrace.piecewise_training",
+        "hazardterrace.piecewise_compare",
+        "hazardterrace.device_fixtures",
+        "hazardterrace.device_shard",
+        "hazardterrace.federation"
+      ]
+    },
+    {
+      "id": "interval_censored_model",
+      "name": "interval-censored model",
+      "entry": "hazardterrace/__main__.py",
+      "success": "条件生存单调且模型可序列化往返",
+      "failure": "未知分层或查询早于入组时报错",
+      "verification": "python3 -B -m hazardterrace 'interval-censored model'",
+      "steps": [
+        "发布分段基线风险",
+        "预测迟入组条件生存并往返序列化"
+      ],
+      "module_ids": [
+        "hazardterrace.device_segments",
+        "hazardterrace.device_cohort",
+        "hazardterrace.bands",
+        "hazardterrace.piecewise_exposure",
+        "hazardterrace.piecewise_likelihood",
+        "hazardterrace.piecewise_training",
+        "hazardterrace.piecewise_compare",
+        "hazardterrace.device_fixtures",
+        "hazardterrace.piecewise_model",
+        "hazardterrace.piecewise_io"
+      ]
+    },
+    {
+      "id": "interval_recovery",
+      "name": "interval recovery",
+      "entry": "hazardterrace/__main__.py",
+      "success": "恢复的共享系数与各层基线风险接近真值",
+      "failure": "无失效信息的时间带被固定并标记为不活动",
+      "verification": "python3 -B -m hazardterrace 'interval recovery'",
+      "steps": [
+        "从已知分段指数真值模拟巡检数据",
+        "拟合并核对参数恢复误差"
+      ],
+      "module_ids": [
+        "hazardterrace.device_segments",
+        "hazardterrace.device_cohort",
+        "hazardterrace.bands",
+        "hazardterrace.piecewise_exposure",
+        "hazardterrace.piecewise_likelihood",
+        "hazardterrace.piecewise_training",
+        "hazardterrace.piecewise_compare",
+        "hazardterrace.device_fixtures"
+      ]
     }
   ],
   "complexity": {
@@ -545,6 +721,34 @@
         "description": "以主体为聚类单位给出稳健协方差",
         "workflow_ids": [
           "robust_uncertainty"
+        ]
+      },
+      {
+        "id": "piecewise_score",
+        "description": "解析梯度与信息矩阵和有限差分一致",
+        "workflow_ids": [
+          "piecewise_score"
+        ]
+      },
+      {
+        "id": "federated_parity",
+        "description": "联合拟合与集中计算的系数和损失逐位一致",
+        "workflow_ids": [
+          "federated_parity"
+        ]
+      },
+      {
+        "id": "interval_censored_model",
+        "description": "条件生存单调且模型可序列化往返",
+        "workflow_ids": [
+          "interval_censored_model"
+        ]
+      },
+      {
+        "id": "interval_recovery",
+        "description": "恢复的共享系数与各层基线风险接近真值",
+        "workflow_ids": [
+          "interval_recovery"
         ]
       }
     ]
