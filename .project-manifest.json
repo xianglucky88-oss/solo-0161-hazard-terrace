@@ -239,6 +239,20 @@
       "paths": [
         "hazardterrace/sandwich.py"
       ]
+    },
+    {
+      "id": "hazardterrace.frailty",
+      "responsibility": "Gamma-distributed shared batch hazard multiplier with posterior Laplace transform.",
+      "paths": [
+        "hazardterrace/frailty.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.joint",
+      "responsibility": "Joint fleet failure probabilities from per-batch hazard sums, plus centralised enumeration.",
+      "paths": [
+        "hazardterrace/joint.py"
+      ]
     }
   ],
   "workflows": [
@@ -459,6 +473,43 @@
         "hazardterrace.sandwich",
         "hazardterrace.solve"
       ]
+    },
+    {
+      "id": "joint_fleet_prediction",
+      "name": "joint fleet prediction",
+      "entry": "hazardterrace/__main__.py",
+      "success": "共享伽马批次风险倍数时联合概率与集中枚举一致",
+      "failure": "缺少随访或预测时点已过故障时拒绝",
+      "verification": "python3 -B -m hazardterrace 'joint fleet prediction'",
+      "steps": [
+        "装载 joint fleet prediction 样例的公开输入",
+        "共享伽马批次风险倍数时联合概率与集中枚举一致"
+      ],
+      "module_ids": [
+        "hazardterrace.frailty",
+        "hazardterrace.joint",
+        "hazardterrace.model",
+        "hazardterrace.survival",
+        "hazardterrace.fixtures"
+      ]
+    },
+    {
+      "id": "sharded_fleet_prediction",
+      "name": "sharded fleet prediction",
+      "entry": "hazardterrace/__main__.py",
+      "success": "跨站记录按同一设备合并后与集中核算一致",
+      "failure": "重复观测或历史断裂时拒绝",
+      "verification": "python3 -B -m hazardterrace 'sharded fleet prediction'",
+      "steps": [
+        "装载 sharded fleet prediction 样例的公开输入",
+        "跨站记录按同一设备合并后与集中核算一致"
+      ],
+      "module_ids": [
+        "hazardterrace.shards",
+        "hazardterrace.joint",
+        "hazardterrace.frailty",
+        "hazardterrace.cohort"
+      ]
     }
   ],
   "complexity": {
@@ -545,6 +596,20 @@
         "description": "以主体为聚类单位给出稳健协方差",
         "workflow_ids": [
           "robust_uncertainty"
+        ]
+      },
+      {
+        "id": "joint_fleet_prediction",
+        "description": "共享伽马批次风险倍数时联合概率与集中枚举一致",
+        "workflow_ids": [
+          "joint_fleet_prediction"
+        ]
+      },
+      {
+        "id": "sharded_fleet_prediction",
+        "description": "跨站记录按同一设备合并后与集中核算一致",
+        "workflow_ids": [
+          "sharded_fleet_prediction"
         ]
       }
     ]

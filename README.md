@@ -22,9 +22,11 @@ python3 -B -m hazardterrace
 - `observed/expected`：返回可比较的观察和期望结果
 - `cluster scores`：主体分数合计等于未惩罚分数
 - `robust uncertainty`：以主体为聚类单位给出稳健协方差
+- `joint fleet prediction`：共享伽马批次风险倍数下的机群至少两台故障联合概率
+- `sharded fleet prediction`：跨站记录合并后与集中核算一致
 
 ## 库入口
 
-`Observation`, `Cohort`, `evaluate`, `fit`, `publish`, `Query`, `predict`.
+`Observation`, `Cohort`, `evaluate`, `fit`, `publish`, `Query`, `predict`, `GammaFrailty`, `FleetMember`, `joint_probability`, `joint_probability_shards`, `enumerated_probability`.
 
 命令末尾可加单个工作流名称。构建使用 `python3 -m compileall -q hazardterrace`。自动测试留待后续，公开工作流可离线运行。

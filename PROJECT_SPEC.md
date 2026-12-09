@@ -9,6 +9,7 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 - Tied failures use a selected Efron or Breslow convention consistently in training and publication.
 - Scaled event denominators, penalized Newton directions and an Armijo decrease rule define the fitted model.
 - Batch inference preserves input keys; a published model can score new observations independently.
+- Joint fleet queries condition each device on unbroken normal follow-up from its actual entry to the prediction time, forecast with query covariates, and share one gamma-distributed hazard multiplier per production batch. Devices are independent given the multiplier and batches are independent. The answer is computed from per-batch hazard sums, so fleets too large to enumerate failure sets remain queryable, and matches explicit centralised enumeration for small fleets.
 
 ## Responsibility map
 
@@ -33,6 +34,8 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 - `hazardterrace/model.py` — Bind shared coefficients to the exact per-stratum fitted baseline.
 - `hazardterrace/shards.py` — Assemble separately owned cohorts without losing subject interval identity.
 - `hazardterrace/predict_batch.py` — Preserve caller identity when scoring a mixed-stratum batch.
+- `hazardterrace/frailty.py` — Gamma-distributed shared batch hazard multiplier with posterior Laplace transform.
+- `hazardterrace/joint.py` — Joint fleet failure probabilities from per-batch hazard sums, plus centralised enumeration.
 - `hazardterrace/concordance.py` — Compare eligible risk orderings in each stratum with entry-time checks.
 - `hazardterrace/censor_curve.py` — Estimate censoring survival using delayed-entry risk sets.
 - `hazardterrace/residuals.py` — Compute event-group Schoenfeld residuals for fitted coefficients.
@@ -63,5 +66,7 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `observed_expected`：返回可比较的观察和期望结果。缺少分层基线时无法估计。
 - `cluster_scores`：主体分数合计等于未惩罚分数。多段随访如果分开归属会改变聚类分数。
 - `robust_uncertainty`：以主体为聚类单位给出稳健协方差。信息矩阵奇异时无法计算。
+- `joint_fleet_prediction`：同批设备共享伽马风险倍数时，机群至少两台故障的联合概率与集中枚举一致。分批或逐台缺失随访时拒绝。
+- `sharded_fleet_prediction`：跨站记录按同一设备合并后与集中核算一致。重复观测或历史断裂时拒绝。
 
 公开工作流使用离线样例。测试套件延期。

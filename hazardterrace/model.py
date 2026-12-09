@@ -12,6 +12,11 @@ class Model:
         table=dict(self.baselines)
         if stratum not in table: raise ValueError('unknown stratum')
         return conditional_survival(table[stratum],self.coefficients,features,entry,time)
+    def increments(self,stratum):
+        """Return the published log hazard increments for a stratum."""
+        table=dict(self.baselines)
+        if stratum not in table: raise ValueError('unknown stratum')
+        return table[stratum]
 def publish(cohort,fit,method=None):
     if method is not None and method != fit.method:
         raise ValueError('publication tie rule differs from fitted objective')

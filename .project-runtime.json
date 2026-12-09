@@ -56,6 +56,14 @@
     {
       "workflow_id": "robust_uncertainty",
       "command": "python3 -B -m hazardterrace 'robust uncertainty'"
+    },
+    {
+      "workflow_id": "joint_fleet_prediction",
+      "command": "python3 -B -m hazardterrace 'joint fleet prediction'"
+    },
+    {
+      "workflow_id": "sharded_fleet_prediction",
+      "command": "python3 -B -m hazardterrace 'sharded fleet prediction'"
     }
   ]
 }
