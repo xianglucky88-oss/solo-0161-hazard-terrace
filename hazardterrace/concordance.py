@@ -1,9 +1,10 @@
 """Compare eligible risk orderings in each stratum with entry-time checks."""
-from .strata import groups
+from .strata import groups,centered
 from .algebra import dot
 def concordance(cohort,beta):
     pairs=0; wins=0.0
     for rows in groups(cohort).values():
+        rows=centered(rows)
         for a in rows:
             if not a.event: continue
             for b in rows:

@@ -1,5 +1,5 @@
 """Compute event-group Schoenfeld residuals for fitted coefficients."""
-from .strata import groups
+from .strata import groups,centered
 from .events import failures
 from .risk import predictors,risk_moments
 from .ties import denominators
@@ -7,6 +7,7 @@ from math import fsum
 def residuals(cohort,beta,method='efron'):
     result=[]
     for key,rows in groups(cohort).items():
+        rows=centered(rows)
         scores=predictors(rows,beta)
         for t,tied in failures(rows):
             _,risk,event=risk_moments(rows,tied,t,scores)
