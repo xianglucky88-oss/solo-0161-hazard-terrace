@@ -22,9 +22,10 @@ python3 -B -m hazardterrace
 - `observed/expected`：返回可比较的观察和期望结果
 - `cluster scores`：主体分数合计等于未惩罚分数
 - `robust uncertainty`：以主体为聚类单位给出稳健协方差
+- `time trend score`：指定指标沿给定时间趋势的有符号、主体聚类稳健得分统计量；跨中心同一主体合并，信息不足时返回不可估计
 
 ## 库入口
 
-`Observation`, `Cohort`, `evaluate`, `fit`, `publish`, `Query`, `predict`.
+`Observation`, `Cohort`, `evaluate`, `fit`, `publish`, `Query`, `predict`, `time_trend_score`, `signed_time_trend_statistic`.
 
 命令末尾可加单个工作流名称。构建使用 `python3 -m compileall -q hazardterrace`。自动测试留待后续，公开工作流可离线运行。

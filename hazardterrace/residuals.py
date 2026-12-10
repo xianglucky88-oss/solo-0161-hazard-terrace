@@ -3,6 +3,7 @@ from .strata import groups
 from .events import failures
 from .risk import predictors,risk_moments
 from .ties import denominators
+from .time_trend import TimeTrendResult,time_trend_score
 from math import fsum
 def residuals(cohort,beta,method='efron'):
     result=[]

@@ -44,6 +44,7 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 - `hazardterrace/workflows.py` — Exercise training, diagnostics, persistence and prediction through real library paths.
 - `hazardterrace/__init__.py` — Public cohort, objective, fit and survival API.
 - `hazardterrace/__main__.py` — Run the example survival workflows.
+- `hazardterrace/time_trend.py` — 以同批未惩罚恒定效应模型为参照，计算指定指标沿给定时间趋势的有符号、主体聚类稳健得分统计量；投影计入恒定系数估计，合并跨中心同一主体，并在信息不足时返回不可估计状态。
 
 ## Runtime
 
@@ -63,5 +64,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `observed_expected`：返回可比较的观察和期望结果。缺少分层基线时无法估计。
 - `cluster_scores`：主体分数合计等于未惩罚分数。多段随访如果分开归属会改变聚类分数。
 - `robust_uncertainty`：以主体为聚类单位给出稳健协方差。信息矩阵奇异时无法计算。
+- `time_trend_score`：在同批未惩罚恒定效应参照下，按 Efron 分层风险集计算指定指标沿给定时间趋势的有符号得分，并以跨中心合并的主体稳健波动标准化；恒定系数估计通过信息投影计入。无事件、趋势不可识别、信息奇异或稳健方差为零时标为不可估计。
 
 公开工作流使用离线样例。测试套件延期。

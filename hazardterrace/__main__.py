@@ -6,6 +6,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('case', nargs='?')
     case = parser.parse_args().case
+    if case is not None:
+        case = case.strip().lower().replace('-', ' ').replace('_', ' ')
     found = False
     for name, result in run():
         if case is None or name == case:

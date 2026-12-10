@@ -1,5 +1,5 @@
 """Exercise training, diagnostics, persistence and prediction through real library paths."""
-from math import isclose,fsum
+from math import isclose,fsum,isfinite
 from .fixtures import example
 from .training import fit
 from .objective import evaluate
@@ -17,6 +17,7 @@ from .strata import groups
 from .calibration import expected_failures
 from .cluster_scores import cluster_scores
 from .sandwich import sandwich
+from .time_trend import time_trend_score
 
 def run():
     c=example(); beta=(0.3,-0.2); t=evaluate(c,beta); numeric=finite_gradient(c,beta,ridge=0)
@@ -37,4 +38,14 @@ def run():
         assert all(isclose(fsum(score[i] for score in scores.values()), -value, abs_tol=1e-10) for i, value in enumerate(target))
     yield 'cluster scores', scores
     yield 'robust uncertainty', standard_errors(sandwich(c, e.coefficients))
+    trend = time_trend_score(c, marker=0, trend='linear', method='efron')
+    assert trend.estimable and trend.statistic is not None and isfinite(trend.statistic)
+    center_a = Cohort(c.rows[:4])
+    center_b = Cohort(c.rows[4:])
+    sharded_trend = time_trend_score({'north': center_a, 'south': center_b}, marker=0, trend='linear')
+    assert sharded_trend.estimable
+    assert isclose(sharded_trend.statistic, trend.statistic, rel_tol=1e-12, abs_tol=1e-12)
+    constant_trend = time_trend_score(c, marker=0, trend=lambda time, row: 2.0)
+    assert not constant_trend.estimable and constant_trend.statistic is None
+    yield 'time trend score', trend.statistic
 

@@ -239,6 +239,13 @@
       "paths": [
         "hazardterrace/sandwich.py"
       ]
+    },
+    {
+      "id": "hazardterrace.time_trend",
+      "responsibility": "计算指定指标沿给定时间趋势变化的有符号主体聚类稳健得分统计量",
+      "paths": [
+        "hazardterrace/time_trend.py"
+      ]
     }
   ],
   "workflows": [
@@ -459,6 +466,26 @@
         "hazardterrace.sandwich",
         "hazardterrace.solve"
       ]
+    },
+    {
+      "id": "time_trend_score",
+      "name": "time trend score",
+      "entry": "hazardterrace/__main__.py",
+      "success": "给出有符号的主体聚类稳健时间趋势得分统计量，跨中心分片与集中计算一致",
+      "failure": "无事件、趋势不可识别、恒定系数信息奇异或稳健方差为零时标为不可估计",
+      "verification": "python3 -B -m hazardterrace 'time trend score'",
+      "steps": [
+        "拟合同批随访的未惩罚恒定效应分层 Efron 模型",
+        "累计指定指标沿给定时间趋势的得分和按主体聚合的稳健波动",
+        "投影扣除恒定系数估计影响并输出有符号统计量"
+      ],
+      "module_ids": [
+        "hazardterrace.time_trend",
+        "hazardterrace.residuals",
+        "hazardterrace.cluster_scores",
+        "hazardterrace.training",
+        "hazardterrace.ties"
+      ]
     }
   ],
   "complexity": {
@@ -545,6 +572,13 @@
         "description": "以主体为聚类单位给出稳健协方差",
         "workflow_ids": [
           "robust_uncertainty"
+        ]
+      },
+      {
+        "id": "time_trend_score",
+        "description": "指定指标沿时间趋势的有符号主体聚类稳健得分统计量",
+        "workflow_ids": [
+          "time_trend_score"
         ]
       }
     ]
