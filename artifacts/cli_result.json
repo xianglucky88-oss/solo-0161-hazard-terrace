@@ -1,0 +1,39 @@
+{
+  "estimable": true,
+  "value": 0.7301966083923676,
+  "reason": null,
+  "horizon": 5.0,
+  "events": 306,
+  "pair_count": 38074,
+  "weighted_numerator": 54421.65820497002,
+  "weighted_denominator": 74530.1437715345,
+  "method": "fast",
+  "g_evaluation": "before",
+  "centers": [
+    "center_alpha",
+    "center_beta",
+    "center_gamma"
+  ],
+  "by_stratum": [
+    {
+      "stratum": "cardio",
+      "value": 0.7248498404638034,
+      "estimable": true,
+      "reason": null,
+      "events": 178,
+      "pair_count": 20078,
+      "weighted_numerator": 28087.93854603465,
+      "weighted_denominator": 38750.00997180639
+    },
+    {
+      "stratum": "renal",
+      "value": 0.7359871767482177,
+      "estimable": true,
+      "reason": null,
+      "events": 128,
+      "pair_count": 17996,
+      "weighted_numerator": 26333.71965893537,
+      "weighted_denominator": 35780.13379972811
+    }
+  ]
+}

@@ -17,6 +17,7 @@ from .strata import groups
 from .calibration import expected_failures
 from .cluster_scores import cluster_scores
 from .sandwich import sandwich
+from .multicenter_demo import run_demo
 
 def run():
     c=example(); beta=(0.3,-0.2); t=evaluate(c,beta); numeric=finite_gradient(c,beta,ridge=0)
@@ -37,4 +38,19 @@ def run():
         assert all(isclose(fsum(score[i] for score in scores.values()), -value, abs_tol=1e-10) for i, value in enumerate(target))
     yield 'cluster scores', scores
     yield 'robust uncertainty', standard_errors(sandwich(c, e.coefficients))
+    demo = run_demo()
+    assert demo['equivalence_checks']['fast_pairwise_match']
+    assert demo['equivalence_checks']['shards_match']
+    assert demo['equivalence_checks']['file_loader_match']
+    assert demo['equivalence_checks']['censor_summary_merge']
+    assert demo['non_estimable_probes']['hand_example_before']['value'] is not None
+    yield 'weighted concordance', {
+        'horizon': demo['horizon'],
+        'naive_unweighted': demo['naive_unweighted_concordance'],
+        'censored_corrected': demo['weighted_corrected_proportion'],
+        'pairwise_reference': demo['pairwise_reference_value'],
+        'checks': demo['equivalence_checks'],
+        'probes': demo['non_estimable_probes'],
+        'artifact_dir': demo['artifact_dir'],
+    }
 

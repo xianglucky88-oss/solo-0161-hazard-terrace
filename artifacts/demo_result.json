@@ -1,0 +1,104 @@
+{
+  "scenario": "synthetic three-center validation (self-check, not real data)",
+  "artifact_dir": "/workspace/artifacts",
+  "horizon": 5.0,
+  "seed": 20261210,
+  "published_coefficients": [
+    0.8480820986380104,
+    -0.5252454889814242
+  ],
+  "fit_converged": true,
+  "n_validation_records": 585,
+  "n_validation_subjects": 570,
+  "centers": [
+    "center_alpha",
+    "center_beta",
+    "center_gamma"
+  ],
+  "naive_unweighted_concordance": 0.7341977309562399,
+  "weighted_corrected_proportion": 0.7301966083923676,
+  "weighted_report": {
+    "estimable": true,
+    "value": 0.7301966083923676,
+    "reason": null,
+    "horizon": 5.0,
+    "events": 306,
+    "pair_count": 38074,
+    "weighted_numerator": 54421.65820497002,
+    "weighted_denominator": 74530.1437715345,
+    "method": "fast",
+    "g_evaluation": "before",
+    "centers": [
+      "center_alpha",
+      "center_beta",
+      "center_gamma"
+    ],
+    "by_stratum": [
+      {
+        "stratum": "cardio",
+        "value": 0.7248498404638034,
+        "estimable": true,
+        "reason": null,
+        "events": 178,
+        "pair_count": 20078,
+        "weighted_numerator": 28087.93854603465,
+        "weighted_denominator": 38750.00997180639
+      },
+      {
+        "stratum": "renal",
+        "value": 0.7359871767482177,
+        "estimable": true,
+        "reason": null,
+        "events": 128,
+        "pair_count": 17996,
+        "weighted_numerator": 26333.71965893537,
+        "weighted_denominator": 35780.13379972811
+      }
+    ]
+  },
+  "pairwise_reference_value": 0.7301966083923678,
+  "shards_value": 0.7301966083923676,
+  "file_loader_value": 0.7301966083923676,
+  "censor_table_checks": {
+    "cardio": {
+      "steps_match": true,
+      "final_g": 0.0,
+      "steps": 100
+    },
+    "renal": {
+      "steps_match": true,
+      "final_g": 0.0,
+      "steps": 125
+    }
+  },
+  "equivalence_checks": {
+    "fast_vs_pairwise_abs_diff": 2.220446049250313e-16,
+    "fast_pairwise_match": true,
+    "shards_match": true,
+    "file_loader_match": true,
+    "censor_summary_merge": true,
+    "fit_converged": true
+  },
+  "non_estimable_probes": {
+    "no_event_in_horizon": {
+      "estimable": false,
+      "reason": "no_event_within_horizon"
+    },
+    "no_comparable_pairs": {
+      "estimable": false,
+      "reason": "no_comparable_pairs"
+    },
+    "censoring_support_lost": {
+      "estimable": false,
+      "reason": "censoring_curve_nonpositive"
+    },
+    "hand_example_before": {
+      "value": 0.7352941176470588,
+      "expected": 0.7352941176470589
+    },
+    "hand_example_g_at": {
+      "value": 0.6666666666666666,
+      "expected": 0.6666666666666666
+    }
+  }
+}
