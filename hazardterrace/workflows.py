@@ -17,6 +17,7 @@ from .strata import groups
 from .calibration import expected_failures
 from .cluster_scores import cluster_scores
 from .sandwich import sandwich
+from .transition_demo import run_transition_workflow
 
 def run():
     c=example(); beta=(0.3,-0.2); t=evaluate(c,beta); numeric=finite_gradient(c,beta,ridge=0)
@@ -37,4 +38,5 @@ def run():
         assert all(isclose(fsum(score[i] for score in scores.values()), -value, abs_tol=1e-10) for i, value in enumerate(target))
     yield 'cluster scores', scores
     yield 'robust uncertainty', standard_errors(sandwich(c, e.coefficients))
+    yield 'transition probabilities', run_transition_workflow()
 

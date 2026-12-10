@@ -239,6 +239,91 @@
       "paths": [
         "hazardterrace/sandwich.py"
       ]
+    },
+    {
+      "id": "hazardterrace.transition_records",
+      "responsibility": "分段多状态随访记录、状态别名与转移图校验",
+      "paths": [
+        "hazardterrace/transition_records.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_objective",
+      "responsibility": "按转移与工厂构造 Cox 贡献及跨转移共同均值偏差惩罚",
+      "paths": [
+        "hazardterrace/transition_objective.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_training",
+      "responsibility": "联合拟合全部转移系数并报告收敛",
+      "paths": [
+        "hazardterrace/transition_training.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_baseline",
+      "responsibility": "逐工厂逐转移发布 Efron/Breslow 对数基线增量",
+      "paths": [
+        "hazardterrace/transition_baseline.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_model",
+      "responsibility": "绑定转移图、系数与各厂基线的已发布多状态模型",
+      "paths": [
+        "hazardterrace/transition_model.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_predict",
+      "responsibility": "批量状态概率查询与每时点一次转移的竞争风险传播",
+      "paths": [
+        "hazardterrace/transition_predict.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.plant_shards",
+      "responsibility": "各厂明细留厂的分片持有、贡献汇总与等价拟合",
+      "paths": [
+        "hazardterrace/plant_shards.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_io",
+      "responsibility": "转移模型 JSON 序列化与校验",
+      "paths": [
+        "hazardterrace/transition_io.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_api",
+      "responsibility": "TransitionCox 流式门面与一步拟合查询",
+      "paths": [
+        "hazardterrace/transition_api.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_fixtures",
+      "responsibility": "两厂四转移的公开分段随访样例",
+      "paths": [
+        "hazardterrace/transition_fixtures.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transition_demo",
+      "responsibility": "多状态转移工作流端到端自检",
+      "paths": [
+        "hazardterrace/transition_demo.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.transitions",
+      "responsibility": "多状态转移公共入口与命名别名",
+      "paths": [
+        "hazardterrace/transitions.py",
+        "hazardterrace/multistate.py"
+      ]
     }
   ],
   "workflows": [
@@ -458,6 +543,29 @@
         "hazardterrace.uncertainty",
         "hazardterrace.sandwich",
         "hazardterrace.solve"
+      ]
+    },
+    {
+      "id": "transition_probabilities",
+      "name": "transition probabilities",
+      "entry": "hazardterrace/__main__.py",
+      "success": "各厂分段随访联合拟合分层 Cox 转移模型，输出运行/停机/报废概率，分片与集中一致",
+      "failure": "风险集合语义漂移、惩罚梯度错误或分片归约顺序不一致",
+      "verification": "python3 -B -m hazardterrace 'transition probabilities'",
+      "steps": [
+        "装载两厂四转移分段随访公开输入",
+        "校验解析梯度与有限差分一致及惩罚收缩",
+        "分片拟合与集中拟合的系数、目标和状态概率一致",
+        "按每时点一次转移与风险正比去向传播批量状态概率"
+      ],
+      "module_ids": [
+        "hazardterrace.transition_records",
+        "hazardterrace.transition_objective",
+        "hazardterrace.transition_training",
+        "hazardterrace.transition_model",
+        "hazardterrace.transition_predict",
+        "hazardterrace.plant_shards",
+        "hazardterrace.transition_demo"
       ]
     }
   ],

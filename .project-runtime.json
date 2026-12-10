@@ -56,6 +56,11 @@
     {
       "workflow_id": "robust_uncertainty",
       "command": "python3 -B -m hazardterrace 'robust uncertainty'"
+    },
+    {
+      "workflow_id": "transition_probabilities",
+      "command": "python3 -B -m hazardterrace 'transition probabilities'"
     }
-  ]
+  ],
+  "test_command": "python3 -B -m unittest discover -s tests"
 }
