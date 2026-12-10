@@ -56,6 +56,10 @@
     {
       "workflow_id": "robust_uncertainty",
       "command": "python3 -B -m hazardterrace 'robust uncertainty'"
+    },
+    {
+      "workflow_id": "time_trend_scores",
+      "command": "python3 -B -m hazardterrace 'time trend scores'"
     }
   ]
 }

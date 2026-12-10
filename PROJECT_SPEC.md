@@ -13,7 +13,7 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 ## Responsibility map
 
 - `hazardterrace/records.py` — Immutable start-stop cohort observations and validation.
-- `hazardterrace/cohort.py` — Validate cohort feature dimensions and non-overlapping subject intervals.
+- `hazardterrace/cohort.py` — Validate cohort feature dimensions and non-overlapping subject intervals (a subject's adjacent intervals may span strata).
 - `hazardterrace/strata.py` — Deterministic grouping by baseline hazard population.
 - `hazardterrace/events.py` — Identify unique failure instants and tied event groups.
 - `hazardterrace/membership.py` — Apply open-entry, closed-exit risk-set membership.
@@ -44,6 +44,11 @@ A stratified proportional-hazards library for right-censored, delayed-entry obse
 - `hazardterrace/workflows.py` — Exercise training, diagnostics, persistence and prediction through real library paths.
 - `hazardterrace/__init__.py` — Public cohort, objective, fit and survival API.
 - `hazardterrace/__main__.py` — Run the example survival workflows.
+- `hazardterrace/cluster_scores.py` — 按主体分配部分似然分数。
+- `hazardterrace/sandwich.py` — 计算主体聚类的稳健协方差。
+- `hazardterrace/trends.py` — 时间趋势协变量的有符号稳健得分统计与不可估计判定。
+- `hazardterrace/federated.py` — 中心本地汇总的合并，复现集中式时间趋势诊断。
+- `hazardterrace/trend_fixtures.py` — 跨中心随访的多中心时间趋势样例。
 
 ## Runtime
 
@@ -63,5 +68,6 @@ Python 3.11.2, no external dependencies. The example module executes the library
 - `observed_expected`：返回可比较的观察和期望结果。缺少分层基线时无法估计。
 - `cluster_scores`：主体分数合计等于未惩罚分数。多段随访如果分开归属会改变聚类分数。
 - `robust_uncertainty`：以主体为聚类单位给出稳健协方差。信息矩阵奇异时无法计算。
+- `time_trend_scores`：时间趋势的有符号稳健得分。联邦合并与集中式结果一致；趋势不可区分或校正后主体波动为零时标记不可估计，其余项照常返回。
 
 公开工作流使用离线样例。测试套件延期。

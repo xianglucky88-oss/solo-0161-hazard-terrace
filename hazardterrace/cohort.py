@@ -12,7 +12,7 @@ class Cohort:
         for r in self.rows: subjects.setdefault(r.subject, []).append(r)
         for rows in subjects.values():
             ordered = sorted(rows, key=lambda r:r.start)
-            if len({r.stratum for r in rows}) != 1 or any(a.stop > b.start or a.event for a,b in zip(ordered,ordered[1:])):
+            if any(a.stop > b.start or a.event for a,b in zip(ordered,ordered[1:])):
                 raise ValueError('inconsistent subject history')
     @property
     def dimension(self): return len(self.rows[0].features)

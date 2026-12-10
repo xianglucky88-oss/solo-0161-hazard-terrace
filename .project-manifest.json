@@ -239,6 +239,27 @@
       "paths": [
         "hazardterrace/sandwich.py"
       ]
+    },
+    {
+      "id": "hazardterrace.trends",
+      "responsibility": "时间趋势协变量的有符号稳健得分统计与不可估计判定",
+      "paths": [
+        "hazardterrace/trends.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.federated",
+      "responsibility": "合并各中心本地汇总并复现集中式时间趋势诊断",
+      "paths": [
+        "hazardterrace/federated.py"
+      ]
+    },
+    {
+      "id": "hazardterrace.trend_fixtures",
+      "responsibility": "提供跨中心随访的多中心时间趋势样例",
+      "paths": [
+        "hazardterrace/trend_fixtures.py"
+      ]
     }
   ],
   "workflows": [
@@ -459,6 +480,26 @@
         "hazardterrace.sandwich",
         "hazardterrace.solve"
       ]
+    },
+    {
+      "id": "time_trend_scores",
+      "name": "time trend scores",
+      "entry": "hazardterrace/__main__.py",
+      "success": "时间趋势的有符号稳健得分与集中式分析一致",
+      "failure": "趋势不可区分或校正后主体波动为零时标记不可估计",
+      "verification": "python3 -B -m hazardterrace 'time trend scores'",
+      "steps": [
+        "装载跨中心随访的多中心样例并拟合未惩罚恒定效应模型",
+        "对每个指标组与时间趋势计算主体级稳健得分统计",
+        "合并各中心汇总并核对与集中式结果一致"
+      ],
+      "module_ids": [
+        "hazardterrace.trends",
+        "hazardterrace.federated",
+        "hazardterrace.trend_fixtures",
+        "hazardterrace.training",
+        "hazardterrace.cholesky"
+      ]
     }
   ],
   "complexity": {
@@ -545,6 +586,13 @@
         "description": "以主体为聚类单位给出稳健协方差",
         "workflow_ids": [
           "robust_uncertainty"
+        ]
+      },
+      {
+        "id": "time_trend_scores",
+        "description": "时间趋势的有符号稳健得分，联邦合并与集中式一致并处理不可估计项",
+        "workflow_ids": [
+          "time_trend_scores"
         ]
       }
     ]
